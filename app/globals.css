@@ -556,6 +556,12 @@ h1 {
   animation-delay: 6s;
 }
 
+@keyframes photo-fade-four {
+  0%, 20% { opacity: 1; }
+  25%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 @keyframes photo-fade-three {
   0%, 27% { opacity: 1; }
   33.333%, 100% { opacity: 0; }

@@ -192,9 +192,11 @@ export default async function Home() {
                 sizes="(max-width: 1160px) calc(100vw - 40px), 1120px"
                 className={index === 0 ? "active" : undefined}
                 style={
-                  gatheringImages.length === 3
-                    ? { animationName: "photo-fade-three", animationDuration: "18s", animationDelay: `-${((3 - index) % 3) * 6}s` }
-                    : undefined
+                  gatheringImages.length === 4
+                    ? { animationName: "photo-fade-four", animationDuration: "24s", animationDelay: `-${((4 - index) % 4) * 6}s` }
+                    : gatheringImages.length === 3
+                      ? { animationName: "photo-fade-three", animationDuration: "18s", animationDelay: `-${((3 - index) % 3) * 6}s` }
+                      : undefined
                 }
                 key={image.src}
               />

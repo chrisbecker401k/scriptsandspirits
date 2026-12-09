@@ -17,6 +17,12 @@
       "src": "/trinitarian-theology-gathering.jpg",
       "alt": "Five men seated together after a Scripts & Spirits Bible study gathering.",
       "caption": "Study and conversation"
+    },
+    {
+      "id": "understory-gathering-2026-12",
+      "src": "/scripts-spirits-understory-dec-2026.jpg",
+      "alt": "Four members of Scripts & Spirits gathered around a table with Bibles and drinks at Understory.",
+      "caption": "An evening at Understory"
     }
   ],
   "events": [
@@ -40,6 +46,17 @@
       "topic": "Just War Theory",
       "description": "Can war ever be justified? Join us for an open conversation about Christian perspectives on war and peace, the moral questions they raise, and how Scripture might shape our thinking.",
       "rsvpUrl": "https://calendar.app.google/tgo8e1DVYE83diDk7",
+      "reminderRecipients": ""
+    },
+    {
+      "id": "egalitarianism-complementarism-2027-02-02",
+      "title": "Egalitarianism and Complementarism",
+      "date": "2027-02-02",
+      "time": "8:30–11:00 PM",
+      "location": "Understory, 2571 Neil Ave, Columbus, OH 43202",
+      "topic": "Egalitarianism and Complementarism",
+      "description": "What does Scripture teach about the roles of men and women in the church and home? Join us for an open conversation about egalitarian and complementarian perspectives, the biblical questions behind them, and how to approach differences with thoughtfulness and charity.",
+      "rsvpUrl": "https://calendar.app.google/nFRu4MEaLjohntnD8",
       "reminderRecipients": ""
     }
   ]
