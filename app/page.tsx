@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { firstUpcomingEvent, formatEventDate, getSiteContent } from "@/lib/siteData";
+import { firstUpcomingEvent, formatEventDate, getSiteContent, isPastEvent } from "@/lib/siteData";
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +37,8 @@ const pastConversations = [
 export default async function Home() {
   const content = await getSiteContent();
   const nextEvent = firstUpcomingEvent(content.events);
-  const today = new Date().toISOString().slice(0, 10);
   const pastEvents = content.events
-    .filter((event) => event.date && event.date < today)
+    .filter((event) => event.date && isPastEvent(event))
     .map((event) => ({ title: event.title, description: event.description }));
   const conversations = [...pastEvents, ...pastConversations].filter(
     (conversation, index, all) => all.findIndex((entry) => entry.title === conversation.title) === index,
