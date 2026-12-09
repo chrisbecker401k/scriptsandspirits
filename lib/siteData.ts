@@ -95,16 +95,41 @@ export function formatEventDate(value: string) {
   }).format(parsed);
 }
 
-export function firstUpcomingEvent(events: EventItem[]) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+function easternDateAndMinutes(now: Date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (part: string) => parts.find((item) => item.type === part)?.value ?? "";
+  return {
+    date: `${get("year")}-${get("month")}-${get("day")}`,
+    minutes: Number(get("hour")) * 60 + Number(get("minute")),
+  };
+}
 
+export function isPastEvent(event: EventItem, now: Date = new Date()) {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(event.date)) return false;
+  const current = easternDateAndMinutes(now);
+  if (event.date !== current.date) return event.date < current.date;
+
+  // When an end time is provided, move the event to past conversations when
+  // it ends. Single-time events remain listed through the end of the day.
+  if (!/[-–—]/.test(event.time)) return false;
+  const endTime = event.time.match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)\\s*$/i);
+  if (!endTime) return false;
+  const hour = (Number(endTime[1]) % 12) + (endTime[3].toUpperCase() === "PM" ? 12 : 0);
+  return current.minutes >= hour * 60 + Number(endTime[2]);
+}
+
+export function firstUpcomingEvent(events: EventItem[]) {
   return (
     [...events]
       .sort((a, b) => a.date.localeCompare(b.date))
-      .find((event) => {
-        const eventDate = new Date(`${event.date}T12:00:00`);
-        return !Number.isNaN(eventDate.getTime()) && eventDate >= today;
-      }) ?? null
+      .find((event) => event.date && !isPastEvent(event)) ?? null
   );
 }
